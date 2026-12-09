@@ -3,13 +3,13 @@
     class="relative flex items-center justify-center bg-[url('/images/banner.png')] bg-cover bg-center h-[100vh] w-full"
   >
     <div class="absolute left-0 top-0 h-[100vh] w-full bg-[black] bg-opacity-70 z-5"></div>
-    <div class="relative z-10 bg-white p-10 rounded-[10px] flex flex-col gap-4 text-lg">
-      <h2 class="text-center text-3xl font-bold">會員基本資料</h2>
-      <div class="flex gap-4 items-center justify-between">
+    <div class="relative z-10 bg-white m-2 p-8 sm:p-10 rounded-[10px] flex flex-col gap-4 text-lg">
+      <h2 class="text-center text-2xl sm:text-3xl font-bold">會員基本資料</h2>
+      <div class="flex flex-col sm:flex-row gap-4 sm:items-center justify-between">
         <label for="username">使用者名稱</label>
         <input id="username" v-model="username" class="p-2 bg-primary-light rounded-[5px]" />
       </div>
-      <div class="flex gap-4 items-center justify-between">
+      <div class="flex flex-col sm:flex-row gap-4 sm:items-center justify-between">
         <label for="email">註冊信箱</label>
         <input
           id="email"
@@ -18,7 +18,7 @@
           disabled
         />
       </div>
-      <div class="flex gap-4 items-center">
+      <div class="flex flex-col sm:flex-row gap-4 sm:items-center">
         <label for="password">密碼</label>
         <button
           type="button"
@@ -30,7 +30,10 @@
       </div>
 
       <!-- 新密碼欄位 -->
-      <div v-if="showPasswordInput" class="flex gap-4 items-center justify-between">
+      <div
+        v-if="showPasswordInput"
+        class="flex flex-col sm:flex-row gap-4 sm:items-center justify-between"
+      >
         <label for="newPassword">新密碼</label>
         <input
           id="newPassword"
@@ -63,10 +66,8 @@
 
 <script setup>
 import { ref, computed } from 'vue'
-import { useRouter } from 'vue-router'
 import { useUserStore } from '@/stores/user'
 
-const router = useRouter()
 const userStore = useUserStore()
 
 const loginEmail = computed(() => userStore.user.email)

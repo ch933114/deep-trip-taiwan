@@ -17,7 +17,10 @@ export const useUserStore = defineStore('user', () => {
     { id: 1, name: 'dean', email: 'ch933114@gmail.com', password: '12345678', role: 'admin' },
     { id: 2, name: 'sally', email: 'deanliu010036@gmail.com', password: '12345678', role: 'user' },
     { id: 3, name: 'lisa', email: 'lisa1234@gmail.com', password: '12345678', role: 'user' },
+    { id: 4, name: 'test', email: 'test@gmail.com', password: '12345678', role: 'user' },
   ])
+
+  let userID = 5
 
   // 登入方法
   function login(email, password) {
@@ -31,13 +34,15 @@ export const useUserStore = defineStore('user', () => {
   }
 
   // 註冊方法
-  function register(email, password) {
+  function register(username, email, password) {
     const existingUser = fakeUsers.value.find((u) => u.email === email)
     if (existingUser) return false // 註冊失敗，帳號已存在
 
     const newUser = {
-      email,
-      password,
+      id: userID++,
+      name: username,
+      email: email,
+      password: password,
       role: 'user',
     }
 

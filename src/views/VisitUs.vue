@@ -2,34 +2,39 @@
   <div class="relative bg-[url('/images/banner.png')] bg-cover bg-center h-[70vh] w-full">
     <div class="absolute left-0 top-0 h-[70vh] w-full bg-[black] bg-opacity-70 z-5"></div>
     <div class="absolute top-1/2 left-1/2 translate-x-[-50%] translate-y-[-50%] z-10 text-center">
-      <h1 class="text-white text-[60px] mb-6">前往總部</h1>
-      <h2 class="text-white text-3xl">你有故事，我有酒</h2>
+      <h1 class="text-white text-3xl md:text-[60px] mb-6">前往總部</h1>
+      <h2 class="text-white text-lg md:text-3xl">你有故事，我有酒</h2>
     </div>
   </div>
   <div class="max-w-[1296px] mx-auto">
-    <div class="flex flex-col px-2 my-12 text-center">
+    <div class="flex flex-col px-2 my-12 md:text-center">
       <h3 class="text-xl lg:text-2xl font-bold py-4">想好好暢聊旅行經驗 ? 來拜訪深旅行總部吧!</h3>
       <div class="flex flex-col my-8 gap-2 lg:text-lg">
-        <p><span class="font-bold">路線 A</span> : 從火車站搭乘計程車或騎Ubike前往。</p>
-        <p><span class="font-bold">路線 B</span> : 從客運地方法院站下車，騎Ubike前往或步行前往。</p>
+        <p>
+          <span class="font-bold">路線一</span> : 從火車站搭乘計程車或騎Ubike前往。<button
+            class="text-[12px] text-accent1"
+            @click="mapSwitch = !mapSwitch"
+          >
+            看看怎麼走
+          </button>
+        </p>
+        <p><span class="font-bold">路線二</span> : 從客運地方法院站下車，騎Ubike前往或步行前往。</p>
       </div>
-      <div class="relative w-[80%] aspect-[16/9] mx-auto">
-        <iframe
-          src="https://www.google.com/maps/d/u/1/embed?mid=1XXlJeoXPLZmt8KZ_HM_GDM4eGbls6Oo&ehbc=2E312F"
-          style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0"
-          allowfullscreen
-          loading="lazy"
-        ></iframe>
+      <div class="relative w-full md:w-[80%] aspect-[16/9] mx-auto" v-if="!mapSwitch">
+        <NavigationMap />
+      </div>
+      <div class="relative w-full md:w-[80%] aspect-[16/9] mx-auto" v-if="mapSwitch">
+        <RouteAni />
       </div>
     </div>
-    <div class="flex flex-col px-2 my-12">
-      <h3 class="text-xl lg:text-2xl font-bold py-4 text-center">
+    <div class="flex flex-col px-2 mb-12">
+      <h3 class="text-xl lg:text-2xl font-bold py-4 md:text-center">
         出發之前，有什麼話想先對我們說嗎 ?
       </h3>
       <div class="flex flex-col gap-2 lg:text-lg">
         <form
           @submit.prevent="submitForm"
-          class="flex flex-col gap-4 mx-auto w-[80%] p-10 bg-primary-light rounded-[10px]"
+          class="flex flex-col gap-4 mx-auto w-full md:w-[80%] p-5 md:p-10 bg-primary-light rounded-[10px]"
         >
           <div>
             <div class="flex flex-col">
@@ -92,11 +97,15 @@
   </div>
 </template>
 <script setup>
+import { ref } from 'vue'
 import { useForm, Field, ErrorMessage } from 'vee-validate'
+import NavigationMap from '@/components/NavigationMap.vue'
+import RouteAni from '@/components/RouteAni.vue'
 import * as yup from 'yup'
 
 const today = new Date()
 today.setHours(0, 0, 0, 0)
+const mapSwitch = ref(false)
 
 const schema = yup.object({
   name: yup.string().required('請輸入姓名'),
@@ -106,7 +115,7 @@ const schema = yup.object({
 })
 
 // 初始化表單
-const { handleSubmit, resetForm } = useForm({
+const { handleSubmit } = useForm({
   validationSchema: schema,
   initialValues: {
     name: '',
@@ -117,8 +126,7 @@ const { handleSubmit, resetForm } = useForm({
 })
 
 // 成功送出邏輯
-const onSubmit = (values, { resetForm }) => {
-  console.log('留言送出：', values)
+const onSubmit = (_, { resetForm }) => {
   alert('留言送出成功！')
   resetForm() // 清空表單
 }

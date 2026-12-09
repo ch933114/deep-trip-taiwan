@@ -31,7 +31,7 @@
       <label class="block mb-2 font-bold">旅程摘要</label>
       <textarea v-model="editedArticle.summary" class="border p-2 w-full mb-4" rows="6"></textarea>
 
-      <ul class="flex gap-4 mb-6" v-if="editedArticle.itinerary">
+      <ul class="flex flex-col sm:flex-row gap-4 mb-6" v-if="editedArticle.itinerary">
         <li
           v-for="item in editedArticle.itinerary"
           :key="item.day"

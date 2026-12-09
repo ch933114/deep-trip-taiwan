@@ -1,5 +1,6 @@
 import { ref, computed } from 'vue'
 import { defineStore } from 'pinia'
+import axios from 'axios'
 
 export const useTripInfoStore = defineStore('tripInfo', () => {
   const articles = ref([])
@@ -41,11 +42,11 @@ export const useTripInfoStore = defineStore('tripInfo', () => {
       if (saved) {
         articles.value = JSON.parse(saved)
       } else {
-        const res = await fetch('/data/articles.json')
-        articles.value = await res.json()
+        const response = await axios.get(`${import.meta.env.BASE_URL}data/articles.json`)
+        articles.value = response.data
         sessionStorage.setItem('articles', JSON.stringify(articles.value))
       }
-    } catch (err) {
+    } catch (error) {
       error.value = '資料載入失敗'
     } finally {
       isLoading.value = false
@@ -92,5 +93,7 @@ export const useTripInfoStore = defineStore('tripInfo', () => {
     updateArticle,
     addArticle,
     deleteArticle,
+    isLoading,
+    error,
   }
 })

@@ -3,9 +3,9 @@
     class="relative flex items-center justify-center bg-[url('/images/banner.png')] bg-cover bg-center h-[100vh] w-full"
   >
     <div class="absolute left-0 top-0 h-[100vh] w-full bg-[black] bg-opacity-70 z-5"></div>
-    <div class="relative z-10 bg-white p-10 rounded-[10px] flex flex-col gap-4 text-lg">
-      <h2 class="text-center text-3xl font-bold">會員登入</h2>
-      <div class="flex gap-4 items-center justify-between">
+    <div class="relative z-10 bg-white m-2 p-8 sm:p-10 rounded-[10px] flex flex-col gap-4 text-lg">
+      <h2 class="text-center text-2xl sm:text-3xl font-bold">會員登入</h2>
+      <div class="flex flex-col sm:flex-row gap-4 sm:items-center justify-between">
         <label for="email">註冊信箱</label>
         <input
           name="email"
@@ -14,10 +14,11 @@
           class="p-2 bg-primary-light rounded-[5px]"
         />
       </div>
-      <div class="flex gap-4 items-center justify-between">
+      <div class="flex flex-col sm:flex-row gap-4 sm:items-center justify-between">
         <label for="password">密碼</label>
         <input
           v-model="password"
+          name="password"
           type="password"
           placeholder="請輸入密碼"
           class="p-2 bg-primary-light rounded-[5px]"
@@ -43,8 +44,8 @@ import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { useUserStore } from '@/stores/user'
 
-const email = ref('')
-const password = ref('')
+const email = ref('test@gmail.com')
+const password = ref('12345678')
 const error = ref('')
 const router = useRouter()
 const userStore = useUserStore()

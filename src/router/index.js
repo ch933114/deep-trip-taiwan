@@ -1,4 +1,4 @@
-import { createRouter, createWebHistory } from 'vue-router'
+import { createRouter, createWebHashHistory } from 'vue-router'
 import HomeView from '@/views/HomeView.vue'
 import TripIntroView from '@/views/TripIntroView.vue'
 import LoginView from '@/views/Account/LoginView.vue'
@@ -9,12 +9,13 @@ import TripDetailView from '@/views/TripDetailView.vue'
 import MyTripEditView from '@/views/MyTripEditView.vue'
 import MyTripCreateView from '@/views/MyTripCreateView.vue'
 import VisitUsView from '@/views/VisitUs.vue'
+import TripTalkView from '@/views/TripTalk.vue'
 import { useUserStore } from '@/stores/user'
 import AOS from 'aos'
 import 'aos/dist/aos.css'
 
 const router = createRouter({
-  history: createWebHistory(import.meta.env.BASE_URL),
+  history: createWebHashHistory(import.meta.env.BASE_URL),
   routes: [
     {
       path: '/',
@@ -40,6 +41,12 @@ const router = createRouter({
       path: '/trip-intro',
       name: 'trip-intro',
       component: TripIntroView,
+    },
+    {
+      path: '/trip-talk',
+      name: 'trip-talk',
+      component: TripTalkView,
+      meta: { raw: true },
     },
     {
       path: '/member-center',
@@ -94,9 +101,9 @@ router.beforeEach((to, from, next) => {
   }
 
   // 判斷是否需要特定角色
-  if (to.meta.role && userStore.role !== to.meta.role) {
-    return next('/login') // 或導到權限不足頁面
-  }
+  // if (to.meta.role && userStore.role !== to.meta.role) {
+  //   return next('/login') // 或導到權限不足頁面
+  // }
 
   next()
 })

@@ -2,16 +2,18 @@
   <div class="relative bg-[url('/images/banner.png')] bg-cover bg-center h-[70vh] w-full">
     <div class="absolute left-0 top-0 h-[70vh] w-full bg-[black] bg-opacity-70 z-5"></div>
     <div class="absolute top-1/2 left-1/2 translate-x-[-50%] translate-y-[-50%] z-10 text-center">
-      <h1 class="text-white text-[60px] mb-6">旅程推薦</h1>
-      <h2 class="text-white text-3xl">找找你的行程點子</h2>
+      <h1 class="text-white text-3xl md:text-[60px] mb-6">旅程推薦</h1>
+      <h2 class="text-white text-lg md:text-3xl">找找你的行程點子</h2>
     </div>
   </div>
-  <div class="max-w-[1296px] mx-auto px-2">
-    <div class="flex justify-center my-6">
-      <div class="inline-block border border-secondary py-2 px-3 rounded-[40px]">
+  <div class="max-w-[1296px] mx-auto px-2 py-8">
+    <div class="flex justify-center my-6 px-4">
+      <div
+        class="flex gap-2 items-center w-full max-w-3xl border border-secondary py-2 px-3 rounded-[40px] text-xs md:text-md"
+      >
         <button
           type="button"
-          class="bg-primary text-white rounded-[20px] py-2 px-4 mr-2"
+          class="bg-primary text-white rounded-[20px] py-2 px-4"
           @click="showModal = true"
         >
           選擇類別
@@ -20,10 +22,11 @@
           v-model="keyword"
           type="text"
           placeholder="請輸入標題關鍵字"
-          class="p-2 outline-none"
+          class="p-2 outline-none flex-1 min-w-[100px]"
         />
       </div>
     </div>
+
     <PopupModal :visible="showModal" @close="showModal = false">
       <template #content>
         <h2 class="text-2xl font-semibold py-2">旅程篩選</h2>

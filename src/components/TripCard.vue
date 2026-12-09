@@ -1,9 +1,9 @@
 <template>
   <ul
     v-if="displayType === 'card'"
-    class="grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-4 mb-10"
+    class="grid gap-4 mb-10 grid-cols-[repeat(auto-fill,90%)] sm:grid-cols-[repeat(auto-fill,300px)] justify-center"
   >
-    <li v-for="article in filteredArticles" :key="article.id" class="mb-10 max-w-[400px] mx-auto">
+    <li v-for="article in filteredArticles" :key="article.id" class="w-[100%] mb-10">
       <div class="flex flex-col justify-between h-full">
         <div class="flex flex-col gap-3">
           <img src="/images/trip_japan.jpg" alt="" class="max-w-full rounded-[10px] h-[200px]" />

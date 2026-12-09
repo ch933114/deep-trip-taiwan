@@ -1,5 +1,5 @@
 <template>
-  <router-link :to="to" v-slot="{ isActive }" class="relative inline-block px-8 py-3 group">
+  <router-link :to="to" class="relative inline-block px-8 py-3 group">
     <span><slot /></span>
     <span
       :class="[

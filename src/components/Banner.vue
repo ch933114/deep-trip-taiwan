@@ -5,7 +5,7 @@
       <img src="/images/logo.png" alt="社群logo" class="max-w-[120px] lg:max-w-[200px]" />
     </div>
     <div class="hidden text-white absolute left-10 bottom-10 sm:flex sm:flex-col">
-      <div class="text-2xl flex justify-between mb-1">
+      <div class="text-2xl flex justify-between mb-4">
         <span>{{ year }}</span> / <span>{{ month }}</span> / <span>{{ day }}</span>
       </div>
       <div class="flex justify-between">

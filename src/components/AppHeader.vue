@@ -2,11 +2,13 @@
   <header>
     <div class="flex justify-end">
       <nav
+        v-if="!props.joined"
         class="hidden lg:flex lg:justify-between lg:items-center lg:w-7/10 lg:px-8 lg:p-3 lg:bg-secondary lg:text-white lg:text-lg lg:rounded-bl-[40px]"
       >
         <ul class="hidden lg:flex mr-20">
           <li><NavLink :to="{ name: 'home' }">首頁</NavLink></li>
           <li><NavLink :to="{ name: 'trip-intro' }">旅程推薦</NavLink></li>
+          <li><NavLink :to="{ name: 'trip-talk' }">旅行樹洞</NavLink></li>
           <li><NavLink :to="{ name: 'visit-us' }">前往總部</NavLink></li>
           <li v-if="isLoggedIn"><NavLink :to="{ name: 'my-trip' }">我的旅程</NavLink></li>
           <li v-if="isLoggedIn"><NavLink :to="{ name: 'member-center' }">會員中心</NavLink></li>
@@ -39,7 +41,8 @@
       >
         <NavLink :to="{ name: 'home' }" @click="displayMenu">首頁</NavLink>
         <NavLink :to="{ name: 'trip-intro' }" @click="displayMenu">旅程推薦</NavLink>
-        <NavLink :to="{ name: 'visit-us' }">前往總部</NavLink>
+        <NavLink :to="{ name: 'trip-talk' }">旅行樹洞</NavLink>
+        <NavLink :to="{ name: 'visit-us' }" @click="displayMenu">前往總部</NavLink>
         <NavLink v-if="isLoggedIn" :to="{ name: 'my-trip' }" @click="displayMenu">我的旅程</NavLink>
         <NavLink v-if="isLoggedIn" :to="{ name: 'member-center' }" @click="displayMenu"
           >會員中心</NavLink
@@ -63,6 +66,13 @@ import { useRouter } from 'vue-router'
 import { ref, computed } from 'vue'
 import NavLink from './NavLink.vue'
 
+const props = defineProps({
+  joined: {
+    type: Boolean,
+    default: false,
+  },
+})
+
 const userStore = useUserStore()
 const router = useRouter()
 
@@ -72,6 +82,7 @@ const displayMenu = () => {
 }
 
 const isLoggedIn = computed(() => userStore.isLoggedIn)
+
 function handleLogout() {
   userStore.logout()
   router.push('/login')
@@ -90,8 +101,6 @@ function handleLogout() {
 .bar-bottom.clicked {
   transform: translateY(-6px) rotate(-45deg);
 }
-
-/* 也可以改成用 class "clicked" 包住父層，如下 */
 
 .clicked .bar-top {
   transform: translateY(6px) rotate(45deg);

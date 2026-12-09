@@ -8,7 +8,7 @@
         社群故事
       </h2>
       <div class="bg-white p-4 md:p-12 text-sm md:text-2xl rounded-xl relative">
-        <p class="mb-4 indent-8">
+        <p class="mb-4 indent-4 md:indent-8">
           <span class="font-bold text-md md:text-3xl">「臺灣深旅行」</span
           >是一群熱血背包客所打造的社群平台。我們相信，旅行不只是走馬看花，是一種深入在地、體驗文化的生活方式。在一次次徒步山林、深入部落、流連老街小鎮的旅程中，我們發現，那些不在觀光書上的風景與人情，是最動人閃耀的記憶。因此，我們創立了這個平台，希望讓更多人能記錄、分享並探索台灣那些鮮少被發現的美好角落。
         </p>
