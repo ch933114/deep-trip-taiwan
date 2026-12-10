@@ -39,3 +39,19 @@ npm run test:unit
 ```sh
 npm run lint
 ```
+
+### Commit Message Convention
+
+本專案使用 [Conventional Commits](https://www.conventionalcommits.org/)；安裝依賴後，Git 會在每次 commit 時自動檢查訊息格式。
+
+格式：`<type>(可選 scope): <description>`
+
+常用類型：`feat`（新功能）、`fix`（修正）、`docs`（文件）、`refactor`（重構）、`test`（測試）、`chore`（維護）。
+
+範例：
+
+```text
+feat: 新增景點搜尋
+fix(map): 修正地圖縮放問題
+docs: 更新安裝說明
+```
