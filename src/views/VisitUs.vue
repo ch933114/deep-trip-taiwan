@@ -99,8 +99,8 @@
 <script setup>
 import { ref } from 'vue'
 import { useForm, Field, ErrorMessage } from 'vee-validate'
-import NavigationMap from '@/components/NavigationMap.vue'
-import RouteAni from '@/components/RouteAni.vue'
+import NavigationMap from '@/components/features/visit/NavigationMap.vue'
+import RouteAni from '@/components/features/visit/RouteAni.vue'
 import * as yup from 'yup'
 
 const today = new Date()

@@ -2,7 +2,7 @@
   <header>
     <div class="flex justify-end">
       <nav
-        v-if="!props.joined"
+        v-if="!props.joined && !props.hiddenNav"
         class="hidden lg:flex lg:justify-between lg:items-center lg:w-7/10 lg:px-8 lg:p-3 lg:bg-secondary lg:text-white lg:text-lg lg:rounded-bl-[40px]"
       >
         <ul class="hidden lg:flex mr-20">
@@ -64,10 +64,14 @@
 import { useUserStore } from '@/stores/user'
 import { useRouter } from 'vue-router'
 import { ref, computed } from 'vue'
-import NavLink from './NavLink.vue'
+import NavLink from '@/components/ui/NavLink.vue'
 
 const props = defineProps({
   joined: {
+    type: Boolean,
+    default: false,
+  },
+  hiddenNav: {
     type: Boolean,
     default: false,
   },

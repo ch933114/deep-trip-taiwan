@@ -130,7 +130,7 @@
 
 <script setup>
 import { ref, watch, nextTick } from 'vue'
-import AppHeader from '@/components/AppHeader.vue'
+import AppHeader from '@/components/layouts/AppHeader.vue'
 
 const fileInput = ref(null)
 const ws = new WebSocket('wss://chatroom-backend-i477.onrender.com')

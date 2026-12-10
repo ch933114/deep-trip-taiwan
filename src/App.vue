@@ -13,7 +13,7 @@
 </template>
 
 <script setup>
-import AppFooter from './components/AppFooter.vue'
-import AppHeader from './components/AppHeader.vue'
-import SubscribeMe from './components/SubscribeMe.vue'
+import AppFooter from '@/components/layouts/AppFooter.vue'
+import AppHeader from '@/components/layouts/AppHeader.vue'
+import SubscribeMe from '@/components/global/SubscribeMe.vue'
 </script>

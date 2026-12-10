@@ -1,6 +1,6 @@
 import { mount } from '@vue/test-utils'
 import { describe, it, expect } from 'vitest'
-import CardList from '@/components/TripCard.vue'
+import CardList from '@/components/features/trips/TripCard.vue'
 
 describe('CardList.vue', () => {
   const articles = [

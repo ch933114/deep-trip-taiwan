@@ -44,5 +44,5 @@
 </template>
 
 <script setup>
-import NavLink from './NavLink.vue'
+import NavLink from '@/components/ui/NavLink.vue'
 </script>

@@ -34,5 +34,8 @@
 </template>
 
 <script setup>
-defineProps(['displayType', 'filteredArticles'])
+defineProps({
+  displayType: { type: String, required: true },
+  filteredArticles: { type: Array, required: true },
+})
 </script>

@@ -1,13 +1,13 @@
 <template>
   <div class="relative">
     <section>
-      <Banner></Banner>
+      <HomeBanner></HomeBanner>
     </section>
     <section>
-      <Dashboard></Dashboard>
+      <HomeDashboard></HomeDashboard>
     </section>
     <section>
-      <News></News>
+      <HomeNews></HomeNews>
     </section>
     <section>
       <SocialStory></SocialStory>
@@ -31,12 +31,12 @@
   </div>
 </template>
 <script setup>
-import Banner from '../components/Banner.vue'
-import Dashboard from '../components/Dashboard.vue'
-import News from '../components/News.vue'
-import SocialStory from '../components/SocialStory.vue'
-import NavArea from '../components/NavArea.vue'
-import TripIntro from '@/components/TripIntro.vue'
+import HomeBanner from '@/components/features/home/HomeBanner.vue'
+import HomeDashboard from '@/components/features/home/HomeDashboard.vue'
+import HomeNews from '@/components/features/home/HomeNews.vue'
+import SocialStory from '@/components/features/home/SocialStory.vue'
+import NavArea from '@/components/features/home/NavArea.vue'
+import TripIntro from '@/components/features/home/TripIntro.vue'
 
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 

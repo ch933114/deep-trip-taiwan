@@ -112,18 +112,8 @@ onMounted(async () => {
       const position = modelEntity.position.getValue(currentTime)
 
       if (position) {
-        // 建立模型的東北天座標系
-        const transform = Cesium.Transforms.eastNorthUpToFixedFrame(position)
-
         // 從模型後方跟隨，調整距離與高度
         const offset = new Cesium.Cartesian3(0.0, -followDistance, followDistance * 0.5)
-
-        // 計算出新的鏡頭位置
-        const cameraPosition = Cesium.Matrix4.multiplyByPoint(
-          transform,
-          offset,
-          new Cesium.Cartesian3(),
-        )
 
         // 鏡頭看向模型
         viewer.camera.lookAt(position, offset)
